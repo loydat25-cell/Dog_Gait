@@ -72,7 +72,7 @@ def fit_and_save_all(theta_funcs, joints, gaits, N=6, sample_M=400, save_folder=
 
 # ---------------- Main script ----------------
 if __name__ == "__main__":
-    joints = ["shoulder"]            # update with your joint names
+    joints = ["shoulder", "elbow", "wrist", "hip", "knee", "hock"]            # update with your joint names
     gaits = ["walk", "trot", "gallop"]          # update with your gait names
     data_folder = "data"                         # folder containing CSVs
     
