@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
-from scripts.fit_theta import build_theta_funcs_from_csv
+from fit_theta import build_theta_funcs_from_csv
 
 
 
@@ -22,7 +22,7 @@ def fourier_series(t, *a):
     return result
 
 def fit_fourier(x, y, N=6):
-    p0 = np.xeros(2*N + 1)
+    p0 = np.zeros(2*N + 1)
     coeffs, _ = curve_fit(fourier_series, x, y, p0=p0)
     return coeffs
 
@@ -72,8 +72,8 @@ def fit_and_save_all(theta_funcs, joints, gaits, N=6, sample_M=400, save_folder=
 
 # ---------------- Main script ----------------
 if __name__ == "__main__":
-    joints = ["Hip", "Knee", "Ankle"]            # update with your joint names
-    gaits = ["Walk", "Trot", "Gallop"]          # update with your gait names
+    joints = ["shoulder"]            # update with your joint names
+    gaits = ["walk", "trot", "gallop"]          # update with your gait names
     data_folder = "data"                         # folder containing CSVs
     
     # Build theta_funcs from CSVs
